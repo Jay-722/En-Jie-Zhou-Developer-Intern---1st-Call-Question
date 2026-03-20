@@ -4,7 +4,7 @@ require "support/github_client"
 RSpec.describe "GitHub Repo API" do
   let(:client) { GithubClient.new }
 
-  # ✅ Happy Path
+  # Happy Path
   describe "GET /repos/octocat/Hello-World" do
     let(:response) { client.get_repo("octocat", "Hello-World") }
 
@@ -26,7 +26,7 @@ RSpec.describe "GitHub Repo API" do
     end
   end
 
-  # ❌ Negative Case 1：不存在的 repo
+  # Negative Case 1：不存在的 repo
   describe "GET /repos/octocat/this-repo-does-not-exist" do
     let(:response) { client.get_repo("octocat", "this-repo-does-not-exist") }
 
@@ -40,7 +40,7 @@ RSpec.describe "GitHub Repo API" do
     end
   end
 
-  # ❌ Negative Case 2：不存在的 user
+  # Negative Case 2：不存在的 user
   describe "GET /repos/nonexistent-user-xyz-000/repo" do
     let(:response) { client.get_repo("nonexistent-user-xyz-000", "repo") }
 
